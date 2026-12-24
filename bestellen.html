@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prijs berekenen en aanvragen — Faber</title>
+<meta name="description" content="Stel je website samen, zie direct de prijs, en vraag een offerte aan. Geen betaling vooraf.">
+<link rel="canonical" href="https://jorisvanlier.github.io/faber/bestellen.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prijs berekenen en aanvragen — Faber">
+<meta property="og:description" content="Stel je website samen, zie direct de prijs, en vraag een offerte aan. Geen betaling vooraf.">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Faber">
+<meta property="og:image" content="https://jorisvanlier.github.io/faber/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — websites met een vaste prijs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<meta name="form-endpoint" content="">
+<meta name="form-mode" content="netlify">
+<meta name="theme-color" content="#F4F0E7">
+<link rel="alternate" hreflang="nl-nl" href="https://jorisvanlier.github.io/faber/bestellen.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Faber", "url": "https://jorisvanlier.github.io/faber/", "image": "https://jorisvanlier.github.io/faber/assets/og.png", "logo": "https://jorisvanlier.github.io/faber/assets/og.png", "email": "faberdigitaal@gmail.com", "founder": {"@type": "Person", "name": "Lars"}, "areaServed": {"@type": "Country", "name": "Nederland"}, "address": {"@type": "PostalAddress", "addressRegion": "Noord-Brabant", "addressCountry": "NL"}, "priceRange": "€29 – €2.450", "description": "Websites en webshops op maat voor zzp'ers en kleine bedrijven, met een vaste prijs en een vaste opleverdatum. Gemaakt door één persoon, zonder btw.", "knowsAbout": ["webdesign", "webshops", "zoekmachine-optimalisatie", "huisstijl"], "makesOffer": [{"@type": "Offer", "name": "Website Start", "price": "745", "priceCurrency": "EUR", "description": "Eén pagina die alles zegt"}, {"@type": "Offer", "name": "Website Groei", "price": "1595", "priceCurrency": "EUR", "description": "De volledige bedrijfswebsite"}, {"@type": "Offer", "name": "Website Webshop", "price": "2450", "priceCurrency": "EUR", "description": "Verkopen vanaf je eigen site"}]}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312110F'/%3E%3Ctext x='16' y='23' font-family='Helvetica' font-size='19' font-weight='bold' fill='%23F4F0E7' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="index.html"><span class="brand__dot" aria-hidden="true"></span>Faber<span class="brand__sub">Digitaal</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav"><a href="pakketten.html">Pakketten</a><a href="afspraak.html">Afspraak</a><a href="diensten.html">Diensten</a><a href="werk.html">Werk</a><a href="werkwijze.html">Werkwijze</a><a href="over.html">Over</a><a href="contact.html">Contact</a><a class="btn" href="bestellen.html">Prijs berekenen</a></nav>
+  </div>
+</header>
+
+<section class="phead">
+  <div class="wrap">
+    <p class="eyebrow">Bestellen</p>
+    <h1>Samenstellen, prijs zien, aanvragen.</h1>
+    <p class="lead">Kies een pakket, vink aan wat je erbij wil en zie meteen wat het kost.
+    Een aanvraag is nog geen opdracht: je krijgt eerst een offerte met een datum, en pas daarna betaal je iets.</p>
+  </div>
+</section>
+
+<section class="shop">
+  <div class="config" id="config">
+    <div class="block">
+      <div class="block__h"><span>01</span><h2>Kies je pakket</h2></div>
+      <label class="opt">
+          <input type="radio" name="plan" value="start" data-name="Start — Eén pagina die alles zegt" data-price="745" data-weeks="2">
+          <span class="opt__t"><b>Start</b><span>ZZP'ers, starters en vakmensen met één dienst · 1 lange pagina (5–7 blokken) · ± 2 weken</span></span>
+          <span class="opt__p num">€ 745</span>
+        </label><label class="opt">
+          <input type="radio" name="plan" value="groei" data-name="Groei — De volledige bedrijfswebsite" data-price="1595" data-weeks="4" checked>
+          <span class="opt__t"><b>Groei</b><span>MKB met meerdere diensten of vestigingen · Tot 7 pagina's · ± 4 weken</span></span>
+          <span class="opt__p num">€ 1.595</span>
+        </label><label class="opt">
+          <input type="radio" name="plan" value="webshop" data-name="Webshop — Verkopen vanaf je eigen site" data-price="2450" data-weeks="6">
+          <span class="opt__t"><b>Webshop</b><span>Ondernemers die producten online verkopen · Tot 100 producten · ± 6 weken</span></span>
+          <span class="opt__p num">€ 2.450</span>
+        </label>
+      <p class="small" style="margin-top:12px">Weet je het niet? Kies Groei en zeg het in het gesprek als het anders moet. Niets ligt vast voordat je akkoord geeft.</p>
+    </div>
+
+    <div class="block">
+      <div class="block__h"><span>02</span><h2>Extra pagina's</h2></div>
+      <p class="small" style="margin-bottom:14px">Boven wat er in het pakket zit: €75 per pagina. Dienstpagina's, projecten, veelgestelde vragen — wat je nodig hebt.</p>
+      <div class="qty">
+        <button type="button" id="pagesMinus" aria-label="Minder pagina's">−</button>
+        <input id="pages" type="number" min="0" max="20" step="1" value="0" aria-label="Aantal extra pagina's">
+        <button type="button" id="pagesPlus" aria-label="Meer pagina's">+</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block__h"><span>03</span><h2>Extra's</h2></div>
+      <label class="opt">
+          <input type="checkbox" name="extra" value="pagina" data-name="Extra pagina" data-price="75">
+          <span class="opt__t"><b>Extra pagina</b><span>Losse pagina erbij, in dezelfde stijl.</span></span>
+          <span class="opt__p num">+ € 75</span>
+        </label><label class="opt">
+          <input type="checkbox" name="extra" value="taal" data-name="Tweede taal (NL/EN)" data-price="450">
+          <span class="opt__t"><b>Tweede taal (NL/EN)</b><span>Volledige vertaalslag van de site, inclusief taalkeuze.</span></span>
+          <span class="opt__p num">+ € 450</span>
+        </label><label class="opt">
+          <input type="checkbox" name="extra" value="logo" data-name="Logo + basis huisstijl" data-price="495">
+          <span class="opt__t"><b>Logo + basis huisstijl</b><span>Logo in 3 varianten, kleuren en typekeuze op één blad.</span></span>
+          <span class="opt__p num">+ € 495</span>
+        </label><label class="opt">
+          <input type="checkbox" name="extra" value="seo" data-name="SEO-startpakket" data-price="395">
+          <span class="opt__t"><b>SEO-startpakket</b><span>Zoekwoordenonderzoek, 5 pagina's geoptimaliseerd, 1 rapport.</span></span>
+          <span class="opt__p num">+ € 395</span>
+        </label><label class="opt">
+          <input type="checkbox" name="extra" value="foto" data-name="Fotografie (halve dag)" data-price="375">
+          <span class="opt__t"><b>Fotografie (halve dag)</b><span>Ik kom langs, 25 nabewerkte beelden voor je site.</span></span>
+          <span class="opt__p num">+ € 375</span>
+        </label><label class="opt">
+          <input type="checkbox" name="extra" value="tekst" data-name="Teksten volledig uitbesteden" data-price="350">
+          <span class="opt__t"><b>Teksten volledig uitbesteden</b><span>Per 5 pagina's, inclusief interview van 45 minuten.</span></span>
+          <span class="opt__p num">+ € 350</span>
+        </label>
+    </div>
+
+    <div class="block">
+      <div class="block__h"><span>04</span><h2>Hoe wil je betalen?</h2></div>
+      <label class="opt">
+        <input type="radio" name="pay" value="bank" data-name="Bankoverschrijving (SEPA)" checked>
+        <span class="opt__t"><b>Bankoverschrijving</b><span>Gewoon overmaken vanaf je eigen rekening. Kost niets extra en je houdt een eigen betalingsbewijs.</span></span>
+        <span class="opt__p">gratis</span>
+      </label>
+      <label class="opt">
+        <input type="radio" name="pay" value="paypal" data-name="PayPal">
+        <span class="opt__t"><b>PayPal</b><span>Snel, en je hebt kopersbescherming.
+          Betaal direct via <a href="https://paypal.me/Vaultrawtf" target="_blank" rel="noopener" style="text-decoration:underline">paypal.me/Vaultrawtf</a>, of vraag een betaalverzoek aan.</span></span>
+        <span class="opt__p">direct</span>
+      </label>
+      <label class="opt">
+        <input type="radio" name="pay" value="crypto" data-name="Crypto (BTC of USDT)">
+        <span class="opt__t"><b>Crypto (bitcoin)</b><span>Voor wie dat prettig vindt.
+          Bitcoin-adres: <code style="font-size:12px;word-break:break-all">bc1qeus93qe90y4agdj456mssh54avpvuxnpywsukv</code> — je krijgt het bedrag in euro omgerekend in de factuur.</span></span>
+        <span class="opt__p">eigen keuze</span>
+      </label>
+      <p class="small" style="margin-top:12px">Betaald wordt in twee termijnen: <b>50% bij de start</b> — pas nadat je het ontwerp
+      hebt goedgekeurd — en <b>50% bij oplevering</b>. iDEAL, creditcard en Klarna kunnen niet: die lopen via een betaalprovider
+      die een KvK-inschrijving en een zakelijke rekening eist, en die heb ik niet. Dat staat ook in de algemene voorwaarden.</p>
+    </div>
+
+    <div class="block" style="border-bottom:0">
+      <div class="block__h"><span>05</span><h2>Je gegevens</h2></div>
+      <form class="form" id="orderForm" name="bestelling" method="POST" data-netlify="true" novalidate>
+        <input type="hidden" name="form-name" value="bestelling">
+        <div class="field"><label for="naam">Naam</label><input id="naam" type="text" autocomplete="name" required><span class="err">Vul je naam in.</span></div>
+        <div class="field"><label for="bedrijf">Bedrijf</label><input id="bedrijf" type="text" autocomplete="organization" required><span class="err">Vul je bedrijfs- of handelsnaam in.</span></div>
+        <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required><span class="err">Dit lijkt geen geldig e-mailadres.</span></div>
+        <div class="field"><label for="huidige">Huidige website</label><input id="huidige" type="text" placeholder="www.jouwsite.nl of “geen”"></div>
+        <div class="field"><label for="deadline">Gewenste livegang</label><input id="deadline" type="text" placeholder="Bijv. 1 april, of “ze snel als kan”"></div>
+        <div class="field field--full"><label for="omschrijving">Wat moet de site doen?</label><textarea id="omschrijving" required placeholder="Wat doe je, wie zijn je klanten, en wat is de belangrijkste actie die een bezoeker moet nemen?"></textarea><span class="err">Schrijf minimaal een paar regels, anders kan ik geen goede offerte maken.</span></div>
+        <div class="field field--full">
+          <label class="check" style="text-transform:none;letter-spacing:0;font-size:13.5px;color:#3A362E">
+            <input id="akkoord" type="checkbox" required>
+            <span>Ik ga akkoord met de <a href="algemene-voorwaarden.html" style="text-decoration:underline">algemene voorwaarden</a> en de <a href="privacy.html" style="text-decoration:underline">privacyverklaring</a>. Dit is een aanvraag, geen betaling.</span>
+          </label>
+        </div>
+      </form>
+      <div class="done" id="done" data-show="false">
+        <h3>Aanvraag klaargezet</h3>
+        <p class="small">Je referentie staat hieronder. Stuur de aanvraag door via je mailprogramma — dan heb ik hem.
+        Je krijgt binnen één werkdag een offerte met een vaste prijs en een livegang-datum.</p>
+        <p class="ref num" id="ref">ZS-000000-000</p>
+        <pre id="summaryText"></pre>
+        <div class="actions" style="margin-top:16px">
+          <a class="btn" id="mailLink" href="#">Open mailprogramma</a>
+          <button class="btn btn--ghost" type="button" id="copyBtn">Kopieer samenvatting</button>
+          <button class="btn btn--ghost" type="button" id="resetBtn">Opnieuw beginnen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="sum">
+    <div class="sum__h"><span>Jouw opdracht</span><span style="font-weight:400;letter-spacing:0;text-transform:none;font-size:11px">eindprijs</span></div>
+    <div class="sum__b">
+      <div id="sumLines"></div>
+      <div class="sum__tot"><span>Totaal</span><b class="num" id="sumTotal">€ 0</b></div>
+      
+      <p class="sum__split" id="sumSplit"></p>
+      <p class="sum__split" id="sumWarn" style="margin-top:6px"></p>
+    </div>
+    <div class="sum__cta">
+      <button class="btn btn--block" type="submit" form="orderForm" id="sendBtn">Aanvraag versturen</button>
+    </div>
+    <p class="sum__fine">Geen betaling nu. Je krijgt eerst een offerte, en de eerste termijn pas na je akkoord op het ontwerp.</p>
+  </aside>
+</section>
+
+<section class="sec sec--paper2 sec--tight">
+  <div class="wrap">
+    <div class="sec__head" style="margin-bottom:20px">
+      <div><p class="eyebrow">Goed om te weten</p><h2>Wat er na je aanvraag gebeurt.</h2></div>
+      <p></p>
+    </div>
+    <div class="guar reveal">
+      <div><h3>Binnen 1 werkdag een offerte</h3><p>Met de prijs uit je samenstelling, een livegang-datum en een korte schets van de opzet. Klopt er iets niet aan je samenstelling, dan zie je dat in de offerte.</p></div>
+      <div><h3>Gesprek van 20 minuten</h3><p>Videobellen, vrijblijvend. Daarna besluit jij of je verder gaat. Zeg je nee, dan stopt het en heb je niets betaald.</p></div>
+      <div><h3>Akkoord = aftrap</h3><p>Je ondertekent of mailt akkoord. Ik begin met het ontwerp. De eerste termijn factureer ik pas als je het ontwerp hebt goedgekeurd.</p></div>
+      <div><h3>Annuleren kan 14 dagen</h3><p>Na akkoord heb je veertien dagen om zonder opgaaf van reden te stoppen. Je betaalt alleen het werk dat aantoonbaar gedaan is.</p></div>
+    </div>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <div class="cta__grid">
+      <div>
+        <p class="eyebrow">Volgende stap</p>
+        <h2>Twintig minuten, en je weet waar je staat.</h2>
+        <p>Je hoeft niets voor te bereiden. Ik vraag naar je klanten en wat er nu misgaat, jij hoort meteen welk pakket en welke prijs erbij hoort. Gratis, en zonder dat je daarna iets moet.</p>
+        <div class="actions" style="margin-top:28px">
+          <a class="btn btn--light" href="bestellen.html">Prijs berekenen</a>
+          <a class="btn btn--line-light" href="afspraak.html">Plan een gesprek</a>
+        </div>
+      </div>
+      <div class="cta__side">
+        <span class="big">1 werkdag</span>
+        <p>Reactietijd op elke vraag, ook vóór je klant bent.</p>
+        <p style="margin-top:14px">20 minuten kennismaken, gratis en vrijblijvend.</p>
+        <p>Geen abonnement nodig om een prijs te krijgen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <a class="brand" href="index.html"><span class="brand__dot" aria-hidden="true"></span>Faber<span class="brand__sub">Digitaal</span></a>
+        <p>Websites met een vaste prijs en een vaste datum.<br>Websites, webshops en huisstijlen voor zzp'ers en kleine bedrijven. Gemaakt door Lars in Noord-Brabant, voor heel Nederland.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="pakketten.html">Pakketten en prijzen</a></li>
+          <li><a href="diensten.html">Diensten</a></li>
+          <li><a href="werk.html">Werk</a></li>
+          <li><a href="bestellen.html">Prijs berekenen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:faberdigitaal@gmail.com">faberdigitaal@gmail.com</a></li>
+          <li><a href="contact.html">Contactformulier</a></li>
+          <li>Reactie binnen 1 werkdag</li>
+          <li>Ma–vr, 9:00–18:00</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Voorwaarden</h4>
+        <ul>
+          <li><a href="algemene-voorwaarden.html">Algemene voorwaarden</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="werkwijze.html#garanties">Garanties</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <span>© 2026 Faber</span>
+      <span>Alle bedragen zijn de eindprijs — geen btw, ook niet later op de factuur.</span>
+      <span>Hosting in de EU · Geen doorverkoop van je gegevens</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

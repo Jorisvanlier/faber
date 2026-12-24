@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Kade — meubels op maat</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --papier:#F7F4EE; --hout:#8A6647; --hout-donker:#5C4130; --inkt:#1E1A16;
+    --grijs:#6E655B; --lijn:#DED6C9;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--papier);color:var(--inkt);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
+  a{color:inherit;text-decoration:none}
+  .w{max-width:1120px;margin:0 auto;padding:0 40px}
+
+  header{border-bottom:1px solid var(--lijn)}
+  .top{display:flex;align-items:center;justify-content:space-between;height:88px}
+  .logo{font-family:var(--serif);font-size:24px;letter-spacing:.02em}
+  .logo em{font-style:italic;color:var(--hout)}
+  .menu{display:flex;gap:30px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--grijs)}
+  .menu a:hover{color:var(--inkt)}
+
+  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:560px;border-bottom:1px solid var(--lijn)}
+  .hero__t{padding:90px 40px 80px 0;display:flex;flex-direction:column;justify-content:center}
+  .kicker{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--hout);margin-bottom:26px}
+  .hero h1{font-size:clamp(44px,5.6vw,74px);line-height:.98;margin-bottom:28px}
+  .hero h1 i{font-style:italic}
+  .hero p{max-width:38ch;color:#4A443C;font-size:16.5px;margin:0 0 34px}
+  .knop{display:inline-block;border:1px solid var(--inkt);padding:15px 26px;font-size:13px;
+    letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+  .knop:hover{background:var(--inkt);color:var(--papier)}
+  .hero__beeld{position:relative;background:var(--hout-donker);overflow:hidden}
+  .hero__beeld svg{position:absolute;inset:0;width:100%;height:100%}
+  .hero__cap{position:absolute;left:22px;bottom:20px;color:#F3E9DC;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+
+  .strook{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--lijn)}
+  .strook div{padding:34px 40px 34px 0;border-right:1px solid var(--lijn)}
+  .strook div:last-child{border-right:0;padding-right:0}
+  .strook b{display:block;font-family:var(--serif);font-size:21px;margin-bottom:4px}
+  .strook span{font-size:13.5px;color:var(--grijs)}
+
+  section{padding:96px 0}
+  .kop{display:grid;grid-template-columns:.4fr .6fr;gap:40px;margin-bottom:56px;align-items:end}
+  .kop h2{font-size:clamp(30px,3.4vw,44px);line-height:1.05}
+  .kop p{margin:0;color:#4A443C;max-width:46ch}
+
+  .werk{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--lijn);border:1px solid var(--lijn)}
+  .werk article{background:var(--papier);padding:0 0 26px}
+  .werk .vlak{height:300px;position:relative;overflow:hidden}
+  .werk h3{font-size:24px;margin:22px 26px 6px}
+  .werk p{margin:0 26px;font-size:14px;color:var(--grijs)}
+  .werk .meta{margin:14px 26px 0;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--hout)}
+
+  .quote{border-top:1px solid var(--lijn);border-bottom:1px solid var(--lijn);padding:70px 0;background:#F1EADD}
+  .quote blockquote{font-family:var(--serif);font-size:clamp(24px,2.8vw,34px);line-height:1.3;margin:0 0 22px;max-width:24ch}
+  .quote cite{font-style:normal;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--grijs)}
+
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+  .contact h2{font-size:38px;margin-bottom:18px}
+  .contact p{color:#4A443C;max-width:40ch}
+  .velden{display:grid;gap:14px}
+  .velden label{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--grijs);margin-bottom:6px}
+  .velden input,.velden textarea{width:100%;padding:13px;border:1px solid var(--lijn);background:#fff;font:inherit;font-size:15px}
+  .velden textarea{min-height:100px}
+  .velden button{margin-top:8px;border:1px solid var(--inkt);background:var(--inkt);color:var(--papier);
+    padding:16px;font:inherit;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  footer{border-top:1px solid var(--lijn);padding:34px 0;font-size:13px;color:var(--grijs)}
+  footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .concept{position:fixed;right:14px;bottom:14px;background:var(--inkt);color:#F7F4EE;font-size:10.5px;
+    letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;z-index:9}
+  @media(max-width:860px){
+    .w{padding:0 22px}
+    .hero{grid-template-columns:1fr}
+    .hero__t{padding:60px 0}
+    .hero__beeld{height:300px}
+    .strook{grid-template-columns:1fr}
+    .strook div{border-right:0;border-bottom:1px solid var(--lijn);padding:22px 0}
+    .kop{grid-template-columns:1fr;gap:14px}
+    .werk{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr;gap:34px}
+    .menu{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w top">
+    <div class="logo">Atelier <em>Kade</em></div>
+    <nav class="menu"><a href="#werk">Werk</a><a href="#werkwijze">Werkwijze</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="w hero__t">
+    <div class="kicker">Meubelmakerij · sinds 2009</div>
+    <h1>Eén tafel,<br>gemaakt voor<br><i>jouw</i> huis.</h1>
+    <p>Wij ontwerpen en bouwen meubels op maat in onze werkplaats in Haarlem.
+       Van eettafel tot complete inbouwkast, altijd uit één paar handen.</p>
+    <div><a class="knop" href="#contact">Stuur je schets</a></div>
+  </div>
+  <div class="hero__beeld">
+    <svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="hout" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8A6647"/><stop offset=".55" stop-color="#6E4E36"/><stop offset="1" stop-color="#4A3423"/>
+        </linearGradient>
+        <filter id="nerf">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.28" numOctaves="4" seed="7"/>
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer><feFuncA type="linear" slope=".34"/></feComponentTransfer>
+          <feBlend in="SourceGraphic" mode="multiply"/>
+        </filter>
+      </defs>
+      <rect width="600" height="700" fill="url(#hout)" filter="url(#nerf)"/>
+      <g fill="none" stroke="#F3E9DC" stroke-opacity=".22" stroke-width="1.2">
+        <path d="M60 470 L540 470"/><path d="M90 470 L90 610"/><path d="M510 470 L510 610"/>
+      </g>
+      <rect x="60" y="430" width="480" height="42" fill="#3D2A1C" opacity=".9"/>
+    </svg>
+    <div class="hero__cap">Eikenhouten tafel · Kade 04</div>
+  </div>
+</div>
+
+<div class="w">
+  <div class="strook">
+    <div><b>Werkplaats</b><span>Haarlem-Noord, op afspraak</span></div>
+    <div><b>Doorlooptijd</b><span>6 tot 10 weken per stuk</span></div>
+    <div><b>Materiaal</b><span>Europees eiken, noten, essen</span></div>
+  </div>
+</div>
+
+<section id="werk">
+  <div class="w">
+    <div class="kop">
+      <h2>Wat er de<br>deur uit ging.</h2>
+      <p>Elk meubel begint met een gesprek en een schets. Hieronder een paar recente stukken —
+         klik door voor de maten en de gebruikte materialen.</p>
+    </div>
+    <div class="werk">
+      <article>
+        <div class="vlak" style="background:linear-gradient(160deg,#7C5A3E,#412D1F)"></div>
+        <div class="meta">Eettafel · 2025</div>
+        <h3>Kade 04</h3>
+        <p>2,40 m eikenblad op één voet, met een verborgen stalen ligger. Voor een gezin dat aan dezelfde tafel wil blijven zitten.</p>
+      </article>
+      <article>
+        <div class="vlak" style="background:linear-gradient(160deg,#9C7A57,#5A402C)"></div>
+        <div class="meta">Inbouwkast · 2025</div>
+        <h3>Boekenwand</h3>
+        <p>Volledig op maat in een scheve nis, met verstelbare planken en een uitsparing voor de radiator.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="quote">
+  <div class="w">
+    <blockquote>“De tafel is het enige meubel waar we nooit ruzie over hebben.”</blockquote>
+    <cite>Fam. Bergman · Amsterdam</cite>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="w contact">
+    <div>
+      <h2>Stuur je schets.</h2>
+      <p>Een foto, een tekening op een servet of alleen een idee op papier: het is genoeg om te beginnen.
+         Je krijgt binnen twee werkdagen antwoord met een prijsindicatie en de eerst mogelijke startdatum.</p>
+      <p style="margin-top:22px;font-size:14px;color:var(--grijs)">Atelier Kade · Kade 12, Haarlem<br>atelier@kade.nl · 023 – 000 00 00</p>
+    </div>
+    <form class="velden" onsubmit="return false">
+      <div><label for="n">Naam</label><input id="n" type="text" placeholder="Voor- en achternaam"></div>
+      <div><label for="e">E-mail</label><input id="e" type="email" placeholder="jij@voorbeeld.nl"></div>
+      <div><label for="m">Wat wil je laten maken?</label><textarea id="m" placeholder="Bijv. een eettafel van 2,20 m in eiken"></textarea></div>
+      <button type="submit">Aanvraag versturen</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <span>© 2026 Atelier Kade</span>
+    <span>Werkplaats Haarlem-Noord · op afspraak</span>
+    <span>Privacy · Voorwaarden</span>
+  </div>
+</footer>
+<div class="concept">Concept · faberweb.nl</div>
+</body>
+</html>

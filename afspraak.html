@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afspraak plannen — 20 minuten, gratis | Faber</title>
+<meta name="description" content="Plan online een kennismaking van 20 minuten: kies een dag en tijd, zet hem in je agenda en je aanvraag komt direct bij mij binnen.">
+<link rel="canonical" href="https://jorisvanlier.github.io/faber/afspraak.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Afspraak plannen — 20 minuten, gratis | Faber">
+<meta property="og:description" content="Plan online een kennismaking van 20 minuten: kies een dag en tijd, zet hem in je agenda en je aanvraag komt direct bij mij binnen.">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Faber">
+<meta property="og:image" content="https://jorisvanlier.github.io/faber/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — websites met een vaste prijs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<meta name="form-endpoint" content="">
+<meta name="form-mode" content="netlify">
+<meta name="theme-color" content="#F4F0E7">
+<link rel="alternate" hreflang="nl-nl" href="https://jorisvanlier.github.io/faber/afspraak.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Faber", "url": "https://jorisvanlier.github.io/faber/", "image": "https://jorisvanlier.github.io/faber/assets/og.png", "logo": "https://jorisvanlier.github.io/faber/assets/og.png", "email": "faberdigitaal@gmail.com", "founder": {"@type": "Person", "name": "Lars"}, "areaServed": {"@type": "Country", "name": "Nederland"}, "address": {"@type": "PostalAddress", "addressRegion": "Noord-Brabant", "addressCountry": "NL"}, "priceRange": "€29 – €2.450", "description": "Websites en webshops op maat voor zzp'ers en kleine bedrijven, met een vaste prijs en een vaste opleverdatum. Gemaakt door één persoon, zonder btw.", "knowsAbout": ["webdesign", "webshops", "zoekmachine-optimalisatie", "huisstijl"], "makesOffer": [{"@type": "Offer", "name": "Website Start", "price": "745", "priceCurrency": "EUR", "description": "Eén pagina die alles zegt"}, {"@type": "Offer", "name": "Website Groei", "price": "1595", "priceCurrency": "EUR", "description": "De volledige bedrijfswebsite"}, {"@type": "Offer", "name": "Website Webshop", "price": "2450", "priceCurrency": "EUR", "description": "Verkopen vanaf je eigen site"}]}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312110F'/%3E%3Ctext x='16' y='23' font-family='Helvetica' font-size='19' font-weight='bold' fill='%23F4F0E7' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<script src="assets/afspraak.js" defer></script></head>
+<body>
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="index.html"><span class="brand__dot" aria-hidden="true"></span>Faber<span class="brand__sub">Digitaal</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav"><a href="pakketten.html">Pakketten</a><a href="afspraak.html" aria-current="page">Afspraak</a><a href="diensten.html">Diensten</a><a href="werk.html">Werk</a><a href="werkwijze.html">Werkwijze</a><a href="over.html">Over</a><a href="contact.html">Contact</a><a class="btn" href="bestellen.html">Prijs berekenen</a></nav>
+  </div>
+</header>
+
+<section class="phead">
+  <div class="wrap">
+    <p class="eyebrow">Afspraak</p>
+    <h1>Plan een gesprek van 20 minuten.</h1>
+    <p class="lead">Kies hieronder een dag en een tijd die je past. Je krijgt meteen een agenda-uitnodiging
+    (.ics) die je in je eigen agenda zet, en je aanvraag komt per mail bij mij binnen.
+    Gratis, en je zit nergens aan vast.</p>
+  </div>
+</section>
+
+<section class="shop" style="grid-template-columns:1.25fr .75fr">
+  <div class="config" id="book">
+    <div class="block">
+      <div class="block__h"><span>01</span><h2>Kies een dag</h2></div>
+      <div class="slots" id="days" role="group" aria-label="Beschikbare dagen"></div>
+      <p class="small" style="margin-top:14px">Maandag tot vrijdag, niet in het weekend. Elke dag drie momenten.
+      Komt geen van deze tijden uit? <a href="contact.html" style="text-decoration:underline">Mail dan even</a> — dan prikken we iets anders.</p>
+    </div>
+
+    <div class="block">
+      <div class="block__h"><span>02</span><h2>Kies een tijd</h2></div>
+      <div class="slots" id="times" role="group" aria-label="Beschikbare tijden"></div>
+    </div>
+
+    <div class="block">
+      <div class="block__h"><span>03</span><h2>Waar gaat het over?</h2></div>
+      <form class="form" id="bookForm" name="afspraak" method="POST" data-netlify="true" novalidate>
+        <input type="hidden" name="form-name" value="afspraak">
+        <div class="field"><label for="bnaam">Naam</label><input id="bnaam" type="text" autocomplete="name" required><span class="err">Vul je naam in.</span></div>
+        <div class="field"><label for="bbedrijf">Bedrijf of praktijk</label><input id="bbedrijf" type="text" autocomplete="organization" placeholder="Mag leeg blijven"></div>
+        <div class="field"><label for="bemail">E-mail</label><input id="bemail" type="email" autocomplete="email" required><span class="err">Dit lijkt geen geldig e-mailadres.</span></div>
+        <div class="field field--full"><label for="bonderwerp">Waar wil je het over hebben?</label>
+          <select id="bonderwerp">
+            <option>Nieuwe website</option>
+            <option>Webshop</option>
+            <option>Bestaande site opknappen</option>
+            <option>Logo of huisstijl</option>
+            <option>Vindbaarheid in Google</option>
+            <option>Iets anders</option>
+          </select>
+        </div>
+        <div class="field field--full"><label for="bnotitie">Toelichting (mag kort)</label><textarea id="bnotitie" placeholder="Wat doe je, en wat moet de site gaan doen?"></textarea></div>
+        <div class="field field--full">
+          <label class="check" style="text-transform:none;letter-spacing:0;font-size:13.5px;color:#3A362E">
+            <input id="bakkoord" type="checkbox" required>
+            <span>Ik ga ermee akkoord dat mijn gegevens gebruikt worden om deze afspraak in te plannen
+            (<a href="privacy.html" style="text-decoration:underline">privacy</a>).</span>
+          </label>
+        </div>
+      </form>
+      <div class="done" id="bdone" data-show="false">
+        <h3>Afspraak klaargezet</h3>
+        <p class="small">Zet hem in je agenda met de knop hieronder en verstuur de aanvraag via je mailprogramma.
+        Je krijgt van mij een bevestiging binnen één werkdag — en een link voor het gesprek.</p>
+        <p class="ref" id="bref">—</p>
+        <pre id="bsamenvatting"></pre>
+        <div class="actions" style="margin-top:16px">
+          <a class="btn" id="bics" href="#">Zet in mijn agenda (.ics)</a>
+          <a class="btn btn--ghost" id="bmail" href="#">Verstuur per mail</a>
+          <button class="btn btn--ghost" type="button" id="breset">Opnieuw</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="sum">
+    <div class="sum__h"><span>Jouw afspraak</span></div>
+    <div class="sum__b">
+      <div id="bLines"><p class="empty">Kies een dag en een tijd.</p></div>
+      <div class="sum__tot"><span>Duur</span><b class="num">20 min</b></div>
+      <p class="sum__split">Videobellen, de link krijg je per mail. Je hoeft niets voor te bereiden,
+      al helpt de link naar je huidige site.</p>
+    </div>
+    <div class="sum__cta">
+      <button class="btn btn--block" type="submit" form="bookForm" id="bSend" disabled>Afspraak vastleggen</button>
+    </div>
+    <p class="sum__fine">Een afspraak is geen opdracht. Je beslist daarna of je verder wil, en pas als je akkoord geeft op een ontwerp betaal je iets.</p>
+  </aside>
+</section>
+
+<section class="sec sec--paper2 sec--tight">
+  <div class="wrap">
+    <div class="sec__head" style="margin-bottom:20px">
+      <div><p class="eyebrow">Wat er in die 20 minuten gebeurt</p><h2>Geen verkoopgesprek.</h2></div>
+      <p></p>
+    </div>
+    <div class="guar reveal">
+      <div><h3>1. Ik vraag, jij vertelt</h3><p>Wie zijn je klanten, wat kost je dienst, en wat moet een bezoeker doen? Daar begint alles.</p></div>
+      <div><h3>2. Je hoort wat het kost</h3><p>Welk pakket, welke prijs, welke weken. Meteen, niet in een offerte drie dagen later.</p></div>
+      <div><h3>3. Ik zeg het als het niet past</h3><p>Te groot, te klein of buiten wat ik kan: dan hoor je dat in het gesprek en niet na de offerte.</p></div>
+      <div><h3>4. Jij beslist</h3><p>Je krijgt geen follow-up-mails en geen "laatste kans". Je belt of mailt als je eruit bent.</p></div>
+    </div>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <div class="cta__grid">
+      <div>
+        <p class="eyebrow">Volgende stap</p>
+        <h2>Twintig minuten, en je weet waar je staat.</h2>
+        <p>Je hoeft niets voor te bereiden. Ik vraag naar je klanten en wat er nu misgaat, jij hoort meteen welk pakket en welke prijs erbij hoort. Gratis, en zonder dat je daarna iets moet.</p>
+        <div class="actions" style="margin-top:28px">
+          <a class="btn btn--light" href="bestellen.html">Prijs berekenen</a>
+          <a class="btn btn--line-light" href="afspraak.html">Plan een gesprek</a>
+        </div>
+      </div>
+      <div class="cta__side">
+        <span class="big">1 werkdag</span>
+        <p>Reactietijd op elke vraag, ook vóór je klant bent.</p>
+        <p style="margin-top:14px">20 minuten kennismaken, gratis en vrijblijvend.</p>
+        <p>Geen abonnement nodig om een prijs te krijgen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <a class="brand" href="index.html"><span class="brand__dot" aria-hidden="true"></span>Faber<span class="brand__sub">Digitaal</span></a>
+        <p>Websites met een vaste prijs en een vaste datum.<br>Websites, webshops en huisstijlen voor zzp'ers en kleine bedrijven. Gemaakt door Lars in Noord-Brabant, voor heel Nederland.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="pakketten.html">Pakketten en prijzen</a></li>
+          <li><a href="diensten.html">Diensten</a></li>
+          <li><a href="werk.html">Werk</a></li>
+          <li><a href="bestellen.html">Prijs berekenen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:faberdigitaal@gmail.com">faberdigitaal@gmail.com</a></li>
+          <li><a href="contact.html">Contactformulier</a></li>
+          <li>Reactie binnen 1 werkdag</li>
+          <li>Ma–vr, 9:00–18:00</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Voorwaarden</h4>
+        <ul>
+          <li><a href="algemene-voorwaarden.html">Algemene voorwaarden</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="werkwijze.html#garanties">Garanties</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <span>© 2026 Faber</span>
+      <span>Alle bedragen zijn de eindprijs — geen btw, ook niet later op de factuur.</span>
+      <span>Hosting in de EU · Geen doorverkoop van je gegevens</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

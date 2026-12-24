@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Faber</title>
+<meta name="description" content="Stuur je vraag of je huidige site in. Reactie binnen één werkdag, kennismaking van 20 minuten is gratis.">
+<link rel="canonical" href="https://jorisvanlier.github.io/faber/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — Faber">
+<meta property="og:description" content="Stuur je vraag of je huidige site in. Reactie binnen één werkdag, kennismaking van 20 minuten is gratis.">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Faber">
+<meta property="og:image" content="https://jorisvanlier.github.io/faber/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faber — websites met een vaste prijs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<meta name="form-endpoint" content="">
+<meta name="form-mode" content="netlify">
+<meta name="theme-color" content="#F4F0E7">
+<link rel="alternate" hreflang="nl-nl" href="https://jorisvanlier.github.io/faber/contact.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Faber", "url": "https://jorisvanlier.github.io/faber/", "image": "https://jorisvanlier.github.io/faber/assets/og.png", "logo": "https://jorisvanlier.github.io/faber/assets/og.png", "email": "faberdigitaal@gmail.com", "founder": {"@type": "Person", "name": "Lars"}, "areaServed": {"@type": "Country", "name": "Nederland"}, "address": {"@type": "PostalAddress", "addressRegion": "Noord-Brabant", "addressCountry": "NL"}, "priceRange": "€29 – €2.450", "description": "Websites en webshops op maat voor zzp'ers en kleine bedrijven, met een vaste prijs en een vaste opleverdatum. Gemaakt door één persoon, zonder btw.", "knowsAbout": ["webdesign", "webshops", "zoekmachine-optimalisatie", "huisstijl"], "makesOffer": [{"@type": "Offer", "name": "Website Start", "price": "745", "priceCurrency": "EUR", "description": "Eén pagina die alles zegt"}, {"@type": "Offer", "name": "Website Groei", "price": "1595", "priceCurrency": "EUR", "description": "De volledige bedrijfswebsite"}, {"@type": "Offer", "name": "Website Webshop", "price": "2450", "priceCurrency": "EUR", "description": "Verkopen vanaf je eigen site"}]}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312110F'/%3E%3Ctext x='16' y='23' font-family='Helvetica' font-size='19' font-weight='bold' fill='%23F4F0E7' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var f=document.getElementById('contactForm'); if(!f) return;
+  function bad(el,on){var w=el.closest('.field'); if(w) w.setAttribute('data-invalid',on?'true':'false'); return !on;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true;
+    var naam=document.getElementById('cnaam'), mail=document.getElementById('cemail'), ber=document.getElementById('cber');
+    if(naam.value.trim().length<2) ok=bad(naam,true)&&ok; else bad(naam,false);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim())) ok=bad(mail,true)&&ok; else bad(mail,false);
+    if(ber.value.trim().length<10) ok=bad(ber,true)&&ok; else bad(ber,false);
+    if(!ok){var b=f.querySelector('[data-invalid="true"] input,[data-invalid="true"] textarea'); if(b) b.focus(); return;}
+    var g=function(id){var el=document.getElementById(id); return (el&&el.value.trim())||'\u2014';};
+    var txt=['Aanvraag via de site','','Naam: '+g('cnaam'),'Bedrijf: '+g('cbedrijf'),'E-mail: '+g('cemail'),'Huidige site: '+g('csite'),'','Bericht:',g('cber')].join('\n');
+    var href='mailto:faberdigitaal@gmail.com?subject='+encodeURIComponent('Aanvraag via de site \u2014 '+g('cnaam'))+'&body='+encodeURIComponent(txt);
+    var d=document.getElementById('cdone'), kop=d.querySelector('h3'), uitleg=d.querySelector('p.small');
+    var mailknop=document.getElementById('cmailLink');
+    document.getElementById('cmail').textContent=txt;
+    mailknop.href=href;
+    d.setAttribute('data-show','true');
+    if (window.faber && faber.kan()) {
+      kop.textContent='Bezig met versturen…';
+      faber.send('Contactaanvraag', {naam:g('cnaam'),bedrijf:g('cbedrijf'),email:g('cemail'),
+        huidige_site:g('csite'),bericht:g('cber')},
+        function(verzonden){ if(!verzonden) return; kop.textContent='Bericht verstuurd';
+          uitleg.textContent='Bedankt — je bericht is binnen. Je krijgt binnen één werkdag antwoord op '+g('cemail')+'.';
+          mailknop.style.display='none'; },
+        function(){ kop.textContent='Versturen lukte niet — mail het zelf';
+          uitleg.textContent='Het formulier kon de aanvraag niet versturen. Kopieer de tekst hieronder en mail hem met de knop hieronder — dan is hij er wel.';
+          mailknop.style.display=''; });
+    }
+  });
+});
+</script></head>
+<body>
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="index.html"><span class="brand__dot" aria-hidden="true"></span>Faber<span class="brand__sub">Digitaal</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav"><a href="pakketten.html">Pakketten</a><a href="afspraak.html">Afspraak</a><a href="diensten.html">Diensten</a><a href="werk.html">Werk</a><a href="werkwijze.html">Werkwijze</a><a href="over.html">Over</a><a href="contact.html" aria-current="page">Contact</a><a class="btn" href="bestellen.html">Prijs berekenen</a></nav>
+  </div>
+</header>
+
+<section class="phead">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1>Stuur je vraag. Je krijgt binnen één werkdag antwoord.</h1>
+    <p class="lead">Weet je nog niet welk pakket je nodig hebt? Beschrijf gewoon wat je doet en waar je tegenaan loopt.
+    Ik zeg eerlijk of ik de juiste persoon ben — ook als het antwoord nee is.</p>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap split2 split2--tl">
+    <div>
+      <form class="form" id="contactForm" name="contact" method="POST" data-netlify="true" novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <div class="field"><label for="cnaam">Naam</label><input id="cnaam" name="naam" type="text" autocomplete="name" required><span class="err">Vul je naam in.</span></div>
+        <div class="field"><label for="cbedrijf">Bedrijf</label><input id="cbedrijf" name="bedrijf" type="text" autocomplete="organization" placeholder="Mag leeg blijven"></div>
+        <div class="field"><label for="cemail">E-mail</label><input id="cemail" name="email" type="email" autocomplete="email" required><span class="err">Dit lijkt geen geldig e-mailadres.</span></div>
+        <div class="field field--full"><label for="csite">Huidige website</label><input id="csite" name="site" type="text" placeholder="www.jouwsite.nl — of “geen”"></div>
+        <div class="field field--full"><label for="cber">Waar gaat het over?</label><textarea id="cber" name="bericht" required placeholder="Wat doe je, wie zijn je klanten, en wat moet er anders?"></textarea><span class="err">Schrijf in een paar regels wat je nodig hebt.</span></div>
+        <div class="field field--full">
+          <label class="check" style="text-transform:none;letter-spacing:0;font-size:13.5px;color:#3A362E">
+            <input id="cakkoord" type="checkbox" required>
+            <span>Ik heb de <a href="privacy.html" style="text-decoration:underline">privacyverklaring</a> gelezen. Mijn gegevens worden alleen gebruikt om te antwoorden.</span>
+          </label>
+        </div>
+        <div class="field field--full"><button class="btn" type="submit" id="csubmit">Verstuur bericht</button></div>
+      </form>
+      <div class="done" id="cdone" data-show="false">
+        <h3>Bericht klaargezet</h3>
+        <p class="small">Je mailprogramma opent met je bericht erin. Verstuur het daar — dan is het echt bij me.
+        Lukt dat niet, kopieer de tekst hieronder en mail hem naar faberdigitaal@gmail.com.</p>
+        <pre id="cmail"></pre>
+        <p style="margin-top:14px"><a class="btn btn--ghost" id="cmailLink" href="#">Open mailprogramma</a></p>
+      </div>
+    </div>
+    <aside>
+      <div class="guar" style="grid-template-columns:1fr;border-left:0;border-top:0">
+        <div style="padding-left:0;border-right:0">
+          <h3>Direct mailen</h3>
+          <p><a href="mailto:faberdigitaal@gmail.com" style="text-decoration:underline">faberdigitaal@gmail.com</a><br>Antwoord binnen één werkdag.</p>
+        </div>
+        <div style="padding-left:0;border-right:0">
+          <h3>Een gesprek inplannen</h3>
+          <p>Alles gaat per e-mail en videobellen. <a href="afspraak.html" style="text-decoration:underline">Kies een moment</a> — 20 minuten, en je krijgt de link vanzelf.</p>
+        </div>
+        <div style="padding-left:0;border-right:0">
+          <h3>Een prijs zonder gesprek</h3>
+          <p><a href="bestellen.html" style="text-decoration:underline">Reken je prijs uit</a> in de configurator. Duurt twee minuten en verplicht je tot niets.</p>
+        </div>
+        <div style="padding-left:0;border-right:0">
+          <h3>Werkgebied</h3>
+          <p>Noord-Brabant en heel Nederland. Op locatie of via video, wat jij prettig vindt.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <div class="cta__grid">
+      <div>
+        <p class="eyebrow">Volgende stap</p>
+        <h2>Twintig minuten, en je weet waar je staat.</h2>
+        <p>Je hoeft niets voor te bereiden. Ik vraag naar je klanten en wat er nu misgaat, jij hoort meteen welk pakket en welke prijs erbij hoort. Gratis, en zonder dat je daarna iets moet.</p>
+        <div class="actions" style="margin-top:28px">
+          <a class="btn btn--light" href="bestellen.html">Prijs berekenen</a>
+          <a class="btn btn--line-light" href="afspraak.html">Plan een gesprek</a>
+        </div>
+      </div>
+      <div class="cta__side">
+        <span class="big">1 werkdag</span>
+        <p>Reactietijd op elke vraag, ook vóór je klant bent.</p>
+        <p style="margin-top:14px">20 minuten kennismaken, gratis en vrijblijvend.</p>
+        <p>Geen abonnement nodig om een prijs te krijgen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <a class="brand" href="index.html"><span class="brand__dot" aria-hidden="true"></span>Faber<span class="brand__sub">Digitaal</span></a>
+        <p>Websites met een vaste prijs en een vaste datum.<br>Websites, webshops en huisstijlen voor zzp'ers en kleine bedrijven. Gemaakt door Lars in Noord-Brabant, voor heel Nederland.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="pakketten.html">Pakketten en prijzen</a></li>
+          <li><a href="diensten.html">Diensten</a></li>
+          <li><a href="werk.html">Werk</a></li>
+          <li><a href="bestellen.html">Prijs berekenen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:faberdigitaal@gmail.com">faberdigitaal@gmail.com</a></li>
+          <li><a href="contact.html">Contactformulier</a></li>
+          <li>Reactie binnen 1 werkdag</li>
+          <li>Ma–vr, 9:00–18:00</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Voorwaarden</h4>
+        <ul>
+          <li><a href="algemene-voorwaarden.html">Algemene voorwaarden</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="werkwijze.html#garanties">Garanties</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <span>© 2026 Faber</span>
+      <span>Alle bedragen zijn de eindprijs — geen btw, ook niet later op de factuur.</span>
+      <span>Hosting in de EU · Geen doorverkoop van je gegevens</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

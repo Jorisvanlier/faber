@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bistro Zout — eten, wijn, geen haast</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --nacht:#12201C; --groen:#1B302A; --room:#F2EDE1; --goud:#C8A24A; --tekst:#DED8C8;
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--nacht);color:var(--room);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .w{max-width:1100px;margin:0 auto;padding:0 36px}
+
+  .bar{position:sticky;top:0;z-index:20;background:var(--nacht);border-bottom:1px solid #2A3B35}
+  .bar .w{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+  .logo{font-family:var(--serif);font-size:22px;letter-spacing:.14em;text-transform:uppercase}
+  .logo span{color:var(--goud)}
+  .nav{display:flex;gap:26px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9DAA9F}
+  .nav a:hover{color:var(--room)}
+  .bel{background:var(--goud);color:var(--nacht);padding:12px 20px;font-size:11.5px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .bel:hover{background:#DCB75E}
+
+  .hero{position:relative;padding:120px 0 100px;border-bottom:1px solid #2A3B35;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(70% 120% at 15% 0%, rgba(200,162,74,.14), transparent 60%),
+               radial-gradient(60% 90% at 90% 100%, rgba(27,48,42,.9), transparent 70%);
+  }
+  .hero .w{position:relative}
+  .kicker{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--goud);margin-bottom:24px}
+  .hero h1{font-size:clamp(46px,6.6vw,88px);line-height:.95;max-width:16ch;margin-bottom:26px}
+  .hero h1 i{font-style:italic;color:var(--goud)}
+  .hero p{max-width:46ch;color:#B9C2B8;margin:0 0 34px}
+  .acties{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .ghost{border:1px solid #3B4F48;padding:13px 22px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+  .ghost:hover{border-color:var(--room)}
+
+  .uren{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #2A3B35}
+  .uren div{padding:26px 22px;border-right:1px solid #2A3B35}
+  .uren div:last-child{border-right:0}
+  .uren b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--goud);margin-bottom:6px}
+  .uren span{font-family:var(--serif);font-size:18px}
+
+  section{padding:92px 0}
+  .kop{display:flex;justify-content:space-between;align-items:baseline;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+  .kop h2{font-size:clamp(30px,3.6vw,44px)}
+  .kop p{margin:0;color:#9DAA9F;font-size:14px;max-width:34ch}
+
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+  .gerecht{padding:20px 0;border-bottom:1px solid #24352F}
+  .gerecht__top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .gerecht h3{font-size:20px}
+  .gerecht .prijs{font-family:var(--serif);font-size:17px;color:var(--goud);white-space:nowrap}
+  .gerecht p{margin:4px 0 0;font-size:13.5px;color:#93A096;line-height:1.5}
+  .dag{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--nacht);
+    background:var(--goud);padding:2px 7px;margin-left:8px;vertical-align:middle;font-family:var(--sans)}
+
+  .verhaal{background:var(--groen);border-top:1px solid #2A3B35;border-bottom:1px solid #2A3B35}
+  .verhaal .w{display:grid;grid-template-columns:.55fr .45fr;gap:60px;align-items:center}
+  .verhaal h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+  .verhaal p{color:#C3CBBD;font-size:16px}
+  .kaart{aspect-ratio:4/3;background:
+      repeating-linear-gradient(45deg,#16241F 0 12px,#132019 12px 24px);
+      border:1px solid #33463F;display:flex;align-items:center;justify-content:center;
+      font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#7C8B82}
+
+  .reserveer{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+  .reserveer h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+  .reserveer p{color:#A9B4AA;max-width:38ch}
+  .velden{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  .velden .vol{grid-column:1/-1}
+  .velden label{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A978D;margin-bottom:6px}
+  .velden input,.velden select,.velden textarea{
+    width:100%;padding:12px;background:#0D1915;border:1px solid #2F413A;color:var(--room);font:inherit;font-size:15px}
+  .velden button{grid-column:1/-1;margin-top:6px;background:var(--goud);color:var(--nacht);border:0;padding:16px;
+    font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+
+  footer{border-top:1px solid #2A3B35;padding:36px 0;font-size:13px;color:#8A978D}
+  footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .concept{position:fixed;right:14px;bottom:14px;background:var(--goud);color:var(--nacht);font-size:10.5px;
+    font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;z-index:30}
+  @media(max-width:860px){
+    .w{padding:0 20px}
+    .nav{display:none}
+    .uren{grid-template-columns:1fr 1fr}
+    .uren div:nth-child(2){border-right:0}
+    .uren div:nth-child(-n+2){border-bottom:1px solid #2A3B35}
+    .menu{grid-template-columns:1fr;gap:0}
+    .verhaal .w,.reserveer{grid-template-columns:1fr;gap:30px}
+    .kaart{aspect-ratio:16/9}
+    section{padding:64px 0}
+    .hero{padding:74px 0 60px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="w">
+    <div class="logo">Bistro <span>Zout</span></div>
+    <nav class="nav"><a href="#menu">Menu</a><a href="#verhaal">Over ons</a><a href="#reserveer">Contact</a></nav>
+    <a class="bel" href="#reserveer">Reserveer</a>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="w">
+    <div class="kicker">Frans-Mediterraan · Utrecht</div>
+    <h1>Eten, wijn,<br>en vooral <i>geen haast</i>.</h1>
+    <p>Dertig couverts, één menu dat meebeweegt met de markt, en een keuken die je vanaf je stoel kunt horen.
+       Van woensdag tot zondag, vanaf 17:30.</p>
+    <div class="acties">
+      <a class="bel" href="#reserveer">Tafel reserveren</a>
+      <a class="ghost" href="#menu">Bekijk de kaart</a>
+    </div>
+  </div>
+</div>
+
+<div class="uren">
+  <div><b>Woensdag</b><span>17:30 – 22:00</span></div>
+  <div><b>Donderdag t/m zaterdag</b><span>17:30 – 23:00</span></div>
+  <div><b>Zondag</b><span>17:00 – 21:00</span></div>
+  <div><b>Maandag &amp; dinsdag</b><span>Gesloten</span></div>
+</div>
+
+<section id="menu">
+  <div class="w">
+    <div class="kop">
+      <h2>De kaart van deze week</h2>
+      <p>Vier gangen of à la carte. Alles wat je niet eet, gaat niet weg — de kaart wisselt op woensdag.</p>
+    </div>
+    <div class="menu">
+      <div class="gerecht">
+        <div class="gerecht__top"><h3>Oesters &amp; mignonette</h3><span class="prijs">14</span></div>
+        <p>Drie stuks, Zeeland, met sjalot en sherry-azijn.</p>
+      </div>
+      <div class="gerecht">
+        <div class="gerecht__top"><h3>Gegrilde prei, hazelnoot</h3><span class="prijs">11</span></div>
+        <p>Met roomkaas, citroen en bruine boter.</p>
+      </div>
+      <div class="gerecht">
+        <div class="gerecht__top"><h3>Rode mul, bouillabaisse</h3><span class="prijs">26</span><span class="dag">van de dag</span></div>
+        <p>Gebakken op de graat, met saffraan en venkel.</p>
+      </div>
+      <div class="gerecht">
+        <div class="gerecht__top"><h3>Lamsnek, 7 uur</h3><span class="prijs">28</span></div>
+        <p>Met aubergine, knoflook en een jus van de eigen fond.</p>
+      </div>
+      <div class="gerecht">
+        <div class="gerecht__top"><h3>Risotto van pompoen</h3><span class="prijs">21</span></div>
+        <p>Vegetarisch, met gezouten amandel en salie.</p>
+      </div>
+      <div class="gerecht">
+        <div class="gerecht__top"><h3>Tarte tatin</h3><span class="prijs">9</span></div>
+        <p>Voor twee, met crème fraîche. Duurt 15 minuten — bestel hem bij het hoofdgerecht.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="verhaal" id="verhaal">
+  <div class="w">
+    <div>
+      <h2>Een keuken zonder<br>omwegen.</h2>
+      <p>Wij koken met wat de markt die ochtend heeft. Dat betekent geen eindeloze kaart, maar wel
+         producten die op hun best zijn. De wijnkaart is kort en Frans, met een paar Duitse uitschieters
+         die we zelf graag drinken.</p>
+      <p>Groepen vanaf zes personen krijgen één menu. Bel daarvoor, dan denken we mee.</p>
+    </div>
+    <div class="kaart">Foto · interieur</div>
+  </div>
+</div>
+
+<section id="reserveer">
+  <div class="w reserveer">
+    <div>
+      <h2>Reserveer je tafel.</h2>
+      <p>Tot vier personen online, daarboven graag telefonisch. Je hoort binnen een dag of het lukt.</p>
+      <p style="margin-top:20px;font-size:14px;color:#8A978D">
+        Bistro Zout · Oudegracht 000, Utrecht<br>
+        030 – 000 00 00 · hallo@bistrozout.nl
+      </p>
+    </div>
+    <form class="velden" onsubmit="return false">
+      <div><label for="d">Datum</label><input id="d" type="date"></div>
+      <div><label for="t">Tijd</label>
+        <select id="t"><option>17:30</option><option>18:30</option><option>19:30</option><option>20:30</option></select>
+      </div>
+      <div><label for="p">Personen</label>
+        <select id="p"><option>2</option><option>3</option><option>4</option></select>
+      </div>
+      <div><label for="nm">Naam</label><input id="nm" type="text" placeholder="Achternaam"></div>
+      <div class="vol"><label for="em">E-mail</label><input id="em" type="email" placeholder="jij@voorbeeld.nl"></div>
+      <div class="vol"><label for="op">Opmerking</label><textarea id="op" rows="2" placeholder="Allergieën of een feestje?"></textarea></div>
+      <button type="submit">Aanvraag versturen</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <span>© 2026 Bistro Zout</span>
+    <span>Oudegracht 000 · Utrecht · 030 – 000 00 00</span>
+    <span>Privacy · Voorwaarden</span>
+  </div>
+</footer>
+<div class="concept">Concept · faberweb.nl</div>
+</body>
+</html>

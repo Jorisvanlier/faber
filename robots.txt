@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jorisvanlier.github.io/faber/sitemap.xml
