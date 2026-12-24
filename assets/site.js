@@ -19,9 +19,13 @@ window.faber = {
   lokaal: function () {
     return /^(localhost|127\.|0\.0\.0\.0|\[)/.test(location.hostname) || location.protocol === "file:";
   },
+  /* Netlify vangt formulieren alleen op zijn eigen domein op */
+  opNetlify: function () {
+    return /\.netlify\.app$/i.test(location.hostname);
+  },
   /* kan dit formulier überhaupt zelf versturen? */
   kan: function () {
-    return !!(this.endpoint() || (this.mode() === "netlify" && !this.lokaal()));
+    return !!(this.endpoint() || (this.mode() === "netlify" && this.opNetlify()));
   },
   send: function (kind, data, onDone, onFail) {
     var url = this.endpoint();
@@ -29,7 +33,7 @@ window.faber = {
 
     /* Netlify vangt het formulier op dezelfde site op: geen derde partij, geen CORS.
        Alleen zinvol buiten localhost; lokaal bestaat er geen formulier-endpoint. */
-    if (mode === "netlify" && !this.lokaal()) {
+    if (mode === "netlify" && this.opNetlify()) {
       var fd = new FormData();
       fd.append("form-name", kind.toLowerCase());
       Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
