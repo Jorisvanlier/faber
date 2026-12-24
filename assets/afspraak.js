@@ -1,4 +1,4 @@
-/* Faber — afspraak plannen
+/* Faber Digitaal — afspraak plannen
    Werkt volledig in de browser: geen server, geen externe agenda-dienst.
    De bezoeker kiest een dag en tijd, krijgt een .ics-bestand en mailt de aanvraag. */
 (function () {

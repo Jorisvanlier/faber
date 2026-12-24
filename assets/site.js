@@ -1,4 +1,4 @@
-/* Lars Maakt Websites — site.js
+/* Faber Digitaal — site.js
    Alleen wat nodig is: mobiel menu, scroll-reveal, header-state, configurator. */
 (function () {
   "use strict";
